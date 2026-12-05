@@ -3,54 +3,98 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- File Boot Strap Style -->
+    <meta name="description" content="Classic hangman on a chalkboard: guess the word before the drawing is finished.">
+    <title>Hangman</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/bootstrap.min.css">
-    <!-- File Font Awesome Style -->
     <link rel="stylesheet" href="./css/all.min.css">
-    <!-- File Master Style -->
     <link rel="stylesheet" href="./css/style.css">
-    <title>Hangman Game</title>
 </head>
 
 <body>
-    <div class="container">
-        <div class="game-info">
+    <div class="board">
+        <header class="game-info">
             <div class="game-name">Hangman</div>
-            <div class="category">
-                Word From: <span></span>
+            <div class="tools">
+                <div class="score-box"><span>score</span><strong class="score">0</strong></div>
+                <div class="score-box"><span>streak</span><strong class="streak">0</strong></div>
+                <button type="button" class="icon-btn sound" aria-label="Mute sounds" aria-pressed="false"><i class="fa-solid fa-volume-high"></i></button>
+                <button type="button" class="icon-btn restart" aria-label="New word"><i class="fa-solid fa-rotate-right"></i></button>
             </div>
+        </header>
+
+        <div class="settings">
+            <div class="segmented" role="radiogroup" aria-label="Difficulty">
+                <button type="button" role="radio" data-level="easy">Easy</button>
+                <button type="button" role="radio" data-level="normal">Normal</button>
+                <button type="button" role="radio" data-level="hard">Hard</button>
+            </div>
+            <div class="chips" role="radiogroup" aria-label="Category"></div>
         </div>
-        <hr>
-        <div class="row">
-            <div class="hangman-draw">
-                <div class="the-draw">
-                    <div class="the-stand"></div>
-                    <div class="the-hang"></div>
-                    <div class="the-rope"></div>
-                    <div class="the-man">
-                        <div class="head"></div>
-                        <div class="body"></div>
-                        <div class="hands"></div>
-                        <div class="legs"></div>
-                    </div>
+
+        <main class="play">
+            <div class="hangman-draw" aria-hidden="true">
+                <svg viewBox="0 0 240 260" class="the-draw">
+                    <defs>
+                        <filter id="chalk" x="-5%" y="-5%" width="110%" height="110%">
+                            <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="noise" />
+                            <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" />
+                        </filter>
+                    </defs>
+                    <g filter="url(#chalk)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <path pathLength="1" class="part" d="M20 246 H170" />
+                        <path pathLength="1" class="part" d="M58 246 V20" />
+                        <path pathLength="1" class="part" d="M50 22 H170 M58 64 L100 22" />
+                        <path pathLength="1" class="part" d="M160 22 V56" />
+                        <circle pathLength="1" class="part man" cx="160" cy="78" r="22" />
+                        <path pathLength="1" class="part man" d="M160 100 V166" />
+                        <path pathLength="1" class="part man" d="M160 116 L132 146 M160 116 L188 146" />
+                        <path pathLength="1" class="part man" d="M160 166 L136 210 M160 166 L184 210" />
+                    </g>
+                </svg>
+            </div>
+
+            <div class="side">
+                <div class="round-info">
+                    <div class="category">word from <span></span></div>
+                    <div class="lives" aria-label="Lives left"></div>
+                </div>
+                <div class="letters-guess" aria-live="polite"></div>
+                <div class="letters" role="group" aria-label="Letters"></div>
+                <div class="below">
+                    <p class="hint">Click a letter or use your keyboard.</p>
+                    <button type="button" class="hint-btn"><i class="fa-regular fa-lightbulb"></i>Reveal a letter <span>costs a life</span></button>
                 </div>
             </div>
-            <div class="letters"></div>
-        </div>
-        <hr>
-        <div class="letters-guess"></div>
+        </main>
     </div>
+
+    <div class="modal fade" id="result" tabindex="-1" aria-labelledby="result-title" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <p class="result-tag"></p>
+                <h2 class="modal-title" id="result-title"></h2>
+                <p class="result-word"></p>
+                <p class="result-points"></p>
+                <dl class="result-stats">
+                    <div><dt>Played</dt><dd class="st-played">0</dd></div>
+                    <div><dt>Win rate</dt><dd class="st-rate">0%</dd></div>
+                    <div><dt>Best streak</dt><dd class="st-best">0</dd></div>
+                    <div><dt>Best score</dt><dd class="st-high">0</dd></div>
+                </dl>
+                <button type="button" class="again">Play again <kbd>Enter</kbd></button>
+            </div>
+        </div>
+    </div>
+
     <audio id="success" src="audio/success.m4a" preload="auto"></audio>
     <audio id="fail" src="audio/fail.m4a" preload="auto"></audio>
 
-
-
-
-    <!-- File Boot Strap JS -->
     <script src="./js/bootstrap.bundle.min.js"></script>
-    <!-- File Master JS -->
     <script src="./js/main.js"></script>
 </body>
 
