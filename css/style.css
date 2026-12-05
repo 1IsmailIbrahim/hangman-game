@@ -224,8 +224,8 @@ body {
     transition: background-color 0.15s, color 0.15s;
 }
 
-.segmented button:hover,
-.chips button:hover {
+.segmented button:hover:not([aria-checked="true"]),
+.chips button:hover:not([aria-checked="true"]) {
     color: var(--chalk);
 }
 
